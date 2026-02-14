@@ -5,6 +5,7 @@ import { WheelPicker } from "@/components/WheelPicker";
 import { CircularTimer } from "@/components/CircularTimer";
 import { AiAssistantPanel } from "@/components/AiAssistantPanel";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SettingsPanel, SOUND_OPTIONS } from "@/components/SettingsPanel";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
@@ -38,6 +39,17 @@ export default function Home() {
   const stopwatchIntervalRef = useRef<number | null>(null);
   const lastStartTimeRef = useRef<number>(0);
 
+  const playCompletionSound = () => {
+    const soundId = localStorage.getItem("timer-sound") || "bell";
+    const volume = parseFloat(localStorage.getItem("timer-volume") || "0.5");
+    const sound = SOUND_OPTIONS.find(s => s.id === soundId);
+    if (sound) {
+      const audio = new Audio(sound.url);
+      audio.volume = volume;
+      audio.play().catch(() => {});
+    }
+  };
+
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
@@ -61,6 +73,7 @@ export default function Home() {
           if (prev <= 1) {
             clearInterval(timerIntervalRef.current!);
             setIsTimerRunning(false);
+            playCompletionSound();
             return 0;
           }
           return prev - 1;
@@ -92,7 +105,12 @@ export default function Home() {
     setTimeLeft(initialTime);
   };
 
-  const toggleStopwatch = () => setIsStopwatchRunning(!isStopwatchRunning);
+  const toggleStopwatch = () => {
+    if (isStopwatchRunning) {
+      playCompletionSound();
+    }
+    setIsStopwatchRunning(!isStopwatchRunning);
+  };
   const resetStopwatch = () => {
     setIsStopwatchRunning(false);
     if (stopwatchTime > 5000) {
@@ -148,7 +166,10 @@ export default function Home() {
           <h1 className="text-2xl font-display font-black tracking-tight text-glow">
             iOS-26 <span className="text-primary">Clock</span>
           </h1>
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            <SettingsPanel />
+            <ThemeToggle />
+          </div>
         </div>
         
         <div className="flex-1 overflow-y-auto no-scrollbar space-y-4">
