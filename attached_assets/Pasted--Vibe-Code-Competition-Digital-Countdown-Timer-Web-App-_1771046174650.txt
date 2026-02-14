@@ -1,0 +1,145 @@
+🌐 Vibe Code Competition – Digital Countdown Timer Web App (Advanced Version)
+Master Prompt
+
+Build a fully functional, production-ready Digital Timer Web Application with a clean, professional, and structured UI.
+The design must feel handcrafted, minimal, and premium — not template-based or AI-generated.
+
+All features must work end-to-end with no placeholders.
+
+🔹 Core Application Structure
+
+• Two main tabs:
+
+Countdown Timer
+
+Stopwatch
+
+• Smooth tab switching without page reload
+• Responsive layout (mobile, tablet, desktop)
+• No overlapping elements
+• Clean spacing system
+• Professional typography
+• Light / Dark theme toggle with persistent preference
+
+🔹 Countdown Timer Tab
+
+• Scrollable wheel input (iOS-style picker behavior):
+
+Hours
+
+Minutes
+
+Seconds
+
+• Smooth inertia scrolling
+• Mouse + touch support
+
+• Features:
+
+Start
+
+Pause
+
+Reset
+
+Custom label for each timer
+
+Circular animated progress indicator
+
+Minimum 5 customizable alert sounds
+
+Sound preview option
+
+Volume control
+
+Persist sound selection in local storage
+
+🔹 Stopwatch Tab
+
+• High precision timing
+• Start / Pause / Reset
+• Lap system
+• Editable lap labels
+• Scrollable lap history
+• Clean time reflection display with animated digit transitions
+
+🤖 AI Productivity Assistant (Right-Side Floating Panel)
+
+Add a floating AI button fixed on the right side of the screen.
+
+When clicked:
+
+• Opens a sliding panel
+• Allows user to:
+
+Enter daily tasks
+
+Specify task durations
+
+Ask AI to plan their schedule
+
+AI must:
+
+• Analyze tasks
+• Suggest structured time allocation
+• Display recommended time blocks
+
+🔹 Smart Integration Feature (Left-Side Quick Start Buttons)
+
+Based on AI-generated plan:
+
+• Automatically generate quick-start time buttons on the left side of the screen
+• Each button represents:
+
+Task name
+
+Recommended duration
+
+When user clicks a task button:
+
+• Automatically switch to Stopwatch tab
+• Start stopwatch immediately
+• Display task name as active label
+• Reflect running time clearly on screen
+• Highlight active task visually
+
+This must feel seamless and intelligent.
+
+🔹 UI & Experience Requirements
+
+• Clean card-based layout
+• Subtle glass or soft shadow effects (minimal)
+• Smooth micro-interactions
+• Elegant transitions
+• No generic gradients
+• No cluttered layout
+• No console errors
+• Fully keyboard accessible
+
+The UI must feel like a productivity tool built by a professional design team.
+
+🔹 Technical Expectations
+
+• Modular file structure
+• Separate AI logic from UI logic
+• No unnecessary dependencies
+• Optimized performance
+• Proper state management
+• No inline messy styling
+
+🔹 Extra Feature for Originality (Optional but Recommended)
+
+Include one standout feature:
+
+• Multi-task session tracking history
+OR
+• Daily productivity summary dashboard
+OR
+• AI productivity insight (e.g., “You focused 2h 30m today”)
+
+Deliverables
+
+• Complete working code
+• Clean architecture
+• Fully operational features
+• No mock data
