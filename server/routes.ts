@@ -5,7 +5,6 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 import OpenAI from "openai";
 
-// Initialize OpenAI client with Replit AI Integrations env vars
 const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
@@ -16,7 +15,6 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
-  // --- Tasks API ---
   app.get(api.tasks.list.path, async (req, res) => {
     const tasks = await storage.getTasks();
     res.json(tasks);
@@ -59,7 +57,6 @@ export async function registerRoutes(
     }
   });
 
-  // --- Sessions API ---
   app.get(api.sessions.list.path, async (req, res) => {
     const sessions = await storage.getSessions();
     res.json(sessions);
@@ -78,26 +75,25 @@ export async function registerRoutes(
     }
   });
 
-  // --- AI Plan API ---
   app.post(api.ai.plan.path, async (req, res) => {
     try {
       const { tasks, preferences } = api.ai.plan.input.parse(req.body);
 
       const prompt = `
         You are a highly efficient productivity expert.
-        Analyze the following tasks and create a structured schedule.
+        Analyze the following primary goal and total time, then divide it into logical time blocks.
         
-        Tasks:
-        ${tasks.map(t => `- ${t.name} (${t.duration || 'duration not specified'})`).join('\n')}
+        Primary Task/Goal: ${tasks[0].name}
+        Total Duration Requested: ${tasks[0].duration || '1 hour'}
         
         Preferences: ${preferences || "None"}
         
         Return a JSON object with:
         1. "analysis": A brief, encouraging summary of the plan (max 2 sentences).
         2. "timeBlocks": An array of optimized time blocks. Each block must have:
-           - "taskName": The name of the task (or a logical grouping).
+           - "taskName": The name of the sub-task or phase.
            - "durationMinutes": The recommended duration in minutes (integer).
-           - "label": A short, punchy label for the timer (e.g., "Deep Work", "Admin").
+           - "label": A short, punchy label for the timer (e.g., "Deep Work", "Review").
            - "color": A suggested hex color code for the UI tag (soft, professional colors).
       `;
 
@@ -116,10 +112,6 @@ export async function registerRoutes(
       }
 
       const plan = JSON.parse(content);
-      
-      // Validate with Zod before returning to ensure type safety
-      // We might need to map the raw JSON to match our schema strictly if AI hallucinates fields, 
-      // but gpt-5.1 is usually good with json_object.
       res.json(plan);
 
     } catch (error) {
